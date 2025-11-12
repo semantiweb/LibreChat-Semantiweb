@@ -36,10 +36,18 @@ const AgentCard: React.FC<AgentCardProps> = ({ agent, onClick, className = '' })
       className={cn(
         'group relative overflow-hidden rounded-2xl',
         'cursor-pointer transition-all duration-200',
-        'bg-green-50 hover:bg-green-100',
         'p-6',
         className,
       )}
+      style={{
+        backgroundColor: '#f9fef9',
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.backgroundColor = '#f0fdf4';
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.backgroundColor = '#f9fef9';
+      }}
       onClick={onClick}
       aria-label={localize('com_agents_agent_card_label', {
         name: agent.name,

@@ -272,7 +272,7 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
   return (
     <div
       className={`relative flex w-full grow overflow-hidden ${className}`}
-      style={{ backgroundColor: '#ffffff' }}
+      style={{ background: 'linear-gradient(to bottom, #F5F6FA, #E5F8E5)' }}
     >
       <SidePanelProvider>
         <SidePanelGroup
@@ -286,9 +286,12 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
               ref={scrollContainerRef}
               className="scrollbar-gutter-stable relative flex h-full flex-col overflow-y-auto overflow-x-hidden"
             >
-              {/* Simplified header for agents marketplace - only show nav controls when needed */}
+              {/* Haleon Header - Logo + Flag */}
               {!isSmallScreen && (
-                <div className="sticky top-0 z-20 flex items-center justify-between bg-surface-secondary p-2 font-semibold text-text-primary md:h-14">
+                <div
+                  className="sticky top-0 z-20 flex items-center justify-between p-4"
+                  style={{ backgroundColor: 'transparent' }}
+                >
                   <div className="mx-1 flex items-center gap-2">
                     {!navVisible ? (
                       <>
@@ -301,7 +304,7 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
                               variant="outline"
                               data-testid="agents-new-chat-button"
                               aria-label={localize('com_ui_new_chat')}
-                              className="rounded-xl border border-border-light bg-surface-secondary p-2 hover:bg-surface-hover max-md:hidden"
+                              className="rounded-xl border border-border-light bg-white/80 p-2 hover:bg-white/90 max-md:hidden"
                               onClick={handleNewChat}
                             >
                               <NewChatIcon />
@@ -310,9 +313,18 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
                         />
                       </>
                     ) : (
-                      // Invisible placeholder to maintain height
                       <div className="h-10 w-10" />
                     )}
+                  </div>
+                  {/* Logo Haleon + Drapeau Mexique */}
+                  <div className="flex items-center gap-3">
+                    <div
+                      className="text-2xl font-bold tracking-tight"
+                      style={{ color: '#1f2937' }}
+                    >
+                      HAL<span style={{ color: '#73E746' }}>E</span>ON
+                    </div>
+                    <div className="text-3xl">🇲🇽</div>
                   </div>
                 </div>
               )}
@@ -351,12 +363,55 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
                 )}
               >
                 <div className="container mx-auto max-w-4xl px-4">
-                  {/* Search bar */}
-                  <div className="mx-auto flex max-w-2xl gap-2 pb-6">
+                  {/* Search bar with submit button */}
+                  <div className="mx-auto flex max-w-2xl gap-2 pb-4">
                     <SearchBar value={searchQuery} onSearch={handleSearch} />
+                    <button
+                      className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl transition-all hover:opacity-90"
+                      style={{ backgroundColor: '#73E746' }}
+                      aria-label="Submit search"
+                      onClick={() => handleSearch(searchQuery)}
+                    >
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        stroke="white"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <polyline points="9 18 15 12 9 6" />
+                      </svg>
+                    </button>
                     {/* TODO: Remove this once we have a better way to handle admin settings */}
                     {/* Admin Settings */}
                     <MarketplaceAdminSettings />
+                  </div>
+
+                  {/* Quick Filters - Haleon Categories */}
+                  <div className="mx-auto mb-6 flex max-w-2xl justify-center gap-3">
+                    {['Wellness', 'Digestive Health', 'Respiratory Health', 'Pain Relief'].map(
+                      (filter) => (
+                        <button
+                          key={filter}
+                          className="rounded-full px-4 py-2 text-sm font-medium transition-all hover:opacity-90"
+                          style={{ backgroundColor: '#73E746', color: '#1a202c' }}
+                          onClick={() => {
+                            const categoryMap: Record<string, string> = {
+                              Wellness: 'wellness_prevention',
+                              'Digestive Health': 'digestive_health',
+                              'Respiratory Health': 'respiratory_allergy',
+                              'Pain Relief': 'pain_management',
+                            };
+                            handleTabChange(categoryMap[filter] || 'all');
+                          }}
+                        >
+                          {filter}
+                        </button>
+                      ),
+                    )}
                   </div>
 
                   {/* Category tabs */}
