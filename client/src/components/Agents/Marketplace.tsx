@@ -270,7 +270,10 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
     return null;
   }
   return (
-    <div className={`relative flex w-full grow overflow-hidden bg-presentation ${className}`}>
+    <div
+      className={`relative flex w-full grow overflow-hidden ${className}`}
+      style={{ backgroundColor: '#ffffff' }}
+    >
       <SidePanelProvider>
         <SidePanelGroup
           defaultLayout={defaultLayout}
@@ -317,13 +320,16 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
               {!isSmallScreen && (
                 <div className="container mx-auto max-w-4xl">
                   <div className={cn('mb-8 text-center', 'mt-12')}>
-                    <h1 className="mb-3 text-3xl font-bold tracking-tight text-text-primary md:text-5xl">
+                    <h1
+                      className="mb-3 text-3xl font-bold tracking-tight md:text-5xl"
+                      style={{ color: '#1f2937' }}
+                    >
                       Welcome{' '}
-                      <span className="rounded bg-green-100 px-2 py-1 text-gray-900">
+                      <span className="rounded bg-green-100 px-2 py-1" style={{ color: '#111827' }}>
                         back!
                       </span>
                     </h1>
-                    <p className="mx-auto mb-6 max-w-2xl text-lg text-text-secondary">
+                    <p className="mx-auto mb-6 max-w-2xl text-lg" style={{ color: '#6b7280' }}>
                       {localize('com_agents_marketplace_subtitle')}
                     </p>
                   </div>
@@ -414,9 +420,13 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
 
                           return (
                             <div className="text-left">
-                              <h2 className="text-2xl font-bold text-text-primary">{name}</h2>
+                              <h2 className="text-2xl font-bold" style={{ color: '#1f2937' }}>
+                                {name}
+                              </h2>
                               {description && (
-                                <p className="mt-2 text-text-secondary">{description}</p>
+                                <p className="mt-2" style={{ color: '#6b7280' }}>
+                                  {description}
+                                </p>
                               )}
                             </div>
                           );

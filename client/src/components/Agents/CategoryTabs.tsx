@@ -154,9 +154,14 @@ const CategoryTabs: React.FC<CategoryTabsProps> = ({
               'relative cursor-pointer select-none whitespace-nowrap rounded-full px-4 py-2 transition-all duration-200 font-medium',
               isSmallScreen ? 'min-w-fit flex-shrink-0' : '',
               activeTab === category.value
-                ? 'bg-green-400 text-gray-900 shadow-sm'
-                : 'bg-green-100 text-gray-700 hover:bg-green-200 active:scale-95',
+                ? 'shadow-sm'
+                : 'hover:opacity-80 active:scale-95',
             )}
+            style={
+              activeTab === category.value
+                ? { backgroundColor: '#68d391', color: '#1f2937' }
+                : { backgroundColor: '#d1fae5', color: '#374151' }
+            }
             role="tab"
             aria-selected={activeTab === category.value}
             aria-controls={`tabpanel-${category.value}`}
