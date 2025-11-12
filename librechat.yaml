@@ -1,0 +1,83 @@
+version: 1.3.0
+cache: true
+
+agentConfig:
+  categories:
+    - value: "pain_management"
+      label: "Pain Management"
+      description: "Agents for self-care and OTC pain relief: quick triage, dosing checks, non-drug advice, and escalation triggers."
+      order: 1
+    - value: "digestive_health"
+      label: "Digestive Health"
+      description: "Agents for common GI discomfort: remedy comparison, simple diet tips, symptom logging, and red-flag alerts."
+      order: 2
+    - value: "wellness_prevention"
+      label: "Wellness & Prevention"
+      description: "Agents for daily wellbeing: routines (sleep, stress, activity), micronutrient education, habit coaching."
+      order: 3
+    - value: "respiratory_allergy"
+      label: "Respiratory & Allergy Care"
+      description: "Agents for cold/flu/allergy relief: product guidance, interaction/safety checks, and prevention tips."
+      order: 4
+
+# registration:
+#   allowedDomains: []
+
+interface:
+  customWelcome: 'Bienvenue sur Haleon Access Market ! Sélectionnez un agent pour commencer.'
+  agents: true
+  marketplace:
+    use: true
+  endpointsMenu: false
+  modelSelect: false
+  modelSpecs: false
+  parameters: false
+  sidePanel: true
+  presets: false
+  prompts: false
+  bookmarks: false
+  multiConvo: false
+  fileSearch: false
+  fileCitations: false
+  peoplePicker:
+    users: false
+    groups: false
+    roles: false
+
+endpoints:
+  agents:
+    disableBuilder: false
+    recursionLimit: 25
+    maxRecursionLimit: 50
+    capabilities: ["actions", "execute_code", "file_search"]
+  
+  custom:
+    - name: 'Ollama'
+      apiKey: 'ollama'
+      baseURL: 'http://host.docker.internal:11434/v1'
+      models:
+        default:
+          - 'mistral:7b'
+          - 'gemma3:4b'
+        fetch: true
+      titleConvo: true
+      titleModel: 'mistral:7b'
+
+memory:
+  disabled: true
+
+transactions:
+  enabled: false
+
+balance:
+  enabled: false
+
+fileConfig:
+  endpoints:
+    default:
+      disabled: true
+  serverFileSizeLimit: 0
+  avatarSizeLimit: 0
+
+# registration:
+#   allowedDomains: ['semantiweb.com', 'haleon.com', 'gsk.com']

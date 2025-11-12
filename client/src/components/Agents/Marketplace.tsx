@@ -319,7 +319,7 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
                   <div className={cn('mb-8 text-center', 'mt-12')}>
                     <h1 className="mb-3 text-3xl font-bold tracking-tight text-text-primary md:text-5xl">
                       Welcome{' '}
-                      <span className="rounded bg-green-100 px-2 py-1 text-text-primary">
+                      <span className="rounded bg-green-100 px-2 py-1 text-gray-900">
                         back!
                       </span>
                     </h1>

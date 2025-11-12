@@ -1,0 +1,84 @@
+version: 1.2.1
+cache: true
+
+# Catégories personnalisées Haleon
+agentConfig:
+  categories:
+    - value: "pain_relief"
+      label: "Pain Relief"
+      description: "Agents for pain relief seekers"
+      order: 0
+    
+    - value: "digestive_health"
+      label: "Digestive Health"
+      description: "Agents for digestive health concerns"
+      order: 1
+    
+    - value: "wellness"
+      label: "Wellness"
+      description: "Agents for general wellness"
+      order: 2
+    
+    - value: "respiratory_health"
+      label: "Respiratory Health"
+      description: "Agents for respiratory health seekers"
+      order: 3
+
+interface:
+  customWelcome: 'Bienvenue sur Haleon Access Market ! Sélectionnez un agent pour commencer.'
+  agents: true
+  marketplace:
+    use: true
+  endpointsMenu: false
+  modelSelect: false
+  modelSpecs: false
+  parameters: false
+  sidePanel: true
+  presets: false
+  prompts: false
+  bookmarks: false
+  multiConvo: false
+  fileSearch: false
+  fileCitations: false
+  peoplePicker:
+    users: false
+    groups: false
+    roles: false
+
+endpoints:
+  agents:
+    disableBuilder: false
+    recursionLimit: 25
+    maxRecursionLimit: 50
+    capabilities: ["actions", "execute_code", "file_search"]
+  
+  custom:
+    - name: 'Ollama'
+      apiKey: 'ollama'
+      baseURL: 'http://host.docker.internal:11434/v1'
+      models:
+        default:
+          - 'mistral:7b'
+          - 'gemma3:4b'
+        fetch: true
+      titleConvo: true
+      titleModel: 'mistral:7b'
+
+memory:
+  disabled: true
+
+transactions:
+  enabled: false
+
+balance:
+  enabled: false
+
+fileConfig:
+  endpoints:
+    default:
+      disabled: true
+  serverFileSizeLimit: 0
+  avatarSizeLimit: 0
+
+# registration:
+#   allowedDomains: ['semantiweb.com', 'haleon.com', 'gsk.com']
