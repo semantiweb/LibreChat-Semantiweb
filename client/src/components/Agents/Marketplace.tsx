@@ -325,7 +325,10 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
                       style={{ color: '#1f2937' }}
                     >
                       Welcome{' '}
-                      <span className="rounded bg-green-100 px-2 py-1" style={{ color: '#111827' }}>
+                      <span
+                        className="rounded px-2 py-1"
+                        style={{ backgroundColor: '#9ae6b4', color: '#1a202c' }}
+                      >
                         back!
                       </span>
                     </h1>
