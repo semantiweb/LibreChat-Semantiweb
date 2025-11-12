@@ -151,11 +151,11 @@ const CategoryTabs: React.FC<CategoryTabsProps> = ({
             onClick={() => onChange(category.value)}
             onKeyDown={(e) => handleKeyDown(e, category.value)}
             className={cn(
-              'relative cursor-pointer select-none whitespace-nowrap px-3 py-2 transition-all duration-200',
+              'relative cursor-pointer select-none whitespace-nowrap rounded-full px-4 py-2 transition-all duration-200 font-medium',
               isSmallScreen ? 'min-w-fit flex-shrink-0' : '',
               activeTab === category.value
-                ? 'rounded-t-lg bg-surface-hover text-text-primary'
-                : 'rounded-lg bg-surface-secondary text-text-secondary hover:bg-surface-hover hover:text-text-primary active:scale-95',
+                ? 'bg-green-400 text-gray-900 shadow-sm'
+                : 'bg-green-100 text-gray-700 hover:bg-green-200 active:scale-95',
             )}
             role="tab"
             aria-selected={activeTab === category.value}
@@ -168,13 +168,6 @@ const CategoryTabs: React.FC<CategoryTabsProps> = ({
             })}
           >
             {getCategoryDisplayName(category)}
-            {/* Underline for active tab */}
-            {activeTab === category.value && (
-              <div
-                className="absolute bottom-0 left-0 right-0 h-0.5 bg-text-primary"
-                aria-hidden="true"
-              />
-            )}
           </button>
         ))}
       </div>

@@ -34,10 +34,10 @@ const AgentCard: React.FC<AgentCardProps> = ({ agent, onClick, className = '' })
   return (
     <div
       className={cn(
-        'group relative h-40 overflow-hidden rounded-xl border border-border-light',
-        'cursor-pointer shadow-sm transition-all duration-200 hover:border-border-medium hover:shadow-lg',
-        'bg-surface-tertiary hover:bg-surface-hover',
-        'space-y-3 p-4',
+        'group relative overflow-hidden rounded-2xl',
+        'cursor-pointer transition-all duration-200',
+        'bg-green-50 hover:bg-green-100',
+        'p-6',
         className,
       )}
       onClick={onClick}
@@ -55,52 +55,33 @@ const AgentCard: React.FC<AgentCardProps> = ({ agent, onClick, className = '' })
         }
       }}
     >
-      {/* Two column layout */}
-      <div className="flex h-full items-start gap-3">
-        {/* Left column: Avatar and Category */}
-        <div className="flex h-full flex-shrink-0 flex-col justify-between space-y-4">
-          <div className="flex-shrink-0">{renderAgentAvatar(agent, { size: 'sm' })}</div>
+      {/* Horizontal layout: Avatar + Content */}
+      <div className="flex items-start gap-5">
+        {/* Avatar - Large and round */}
+        <div className="flex-shrink-0">{renderAgentAvatar(agent, { size: 'lg' })}</div>
 
-          {/* Category tag */}
+        {/* Content column */}
+        <div className="flex min-w-0 flex-1 flex-col space-y-2">
+          {/* Agent name - Bold and uppercase */}
+          <Label className="line-clamp-1 text-base font-bold uppercase tracking-wide text-gray-900">
+            {agent.name}
+          </Label>
+
+          {/* Category tag - Green pill */}
           {agent.category && (
-            <div className="inline-flex items-center rounded-md border-border-xheavy bg-surface-active-alt px-2 py-1 text-xs font-medium">
-              <Label className="line-clamp-1 font-normal">{categoryLabel}</Label>
+            <div className="inline-flex w-fit items-center rounded-full bg-green-200 px-3 py-1 text-xs font-medium text-green-900">
+              <Label className="font-medium">{categoryLabel}</Label>
             </div>
           )}
-        </div>
 
-        {/* Right column: Name, description, and other content */}
-        <div className="flex h-full min-w-0 flex-1 flex-col justify-between space-y-1">
-          <div className="space-y-1">
-            {/* Agent name */}
-            <Label className="mb-1 line-clamp-1 text-xl font-semibold text-text-primary">
-              {agent.name}
-            </Label>
-
-            {/* Agent description */}
-            <p
-              id={`agent-${agent.id}-description`}
-              className="line-clamp-3 text-sm leading-relaxed text-text-primary"
-              {...(agent.description ? { 'aria-label': `Description: ${agent.description}` } : {})}
-            >
-              {agent.description ?? ''}
-            </p>
-          </div>
-
-          {/* Owner info - moved to bottom right */}
-          {(() => {
-            const displayName = getContactDisplayName(agent);
-            if (displayName) {
-              return (
-                <div className="flex justify-end">
-                  <div className="flex items-center text-sm text-text-secondary">
-                    <Label>{displayName}</Label>
-                  </div>
-                </div>
-              );
-            }
-            return null;
-          })()}
+          {/* Agent description */}
+          <p
+            id={`agent-${agent.id}-description`}
+            className="line-clamp-3 text-sm leading-relaxed text-gray-700"
+            {...(agent.description ? { 'aria-label': `Description: ${agent.description}` } : {})}
+          >
+            {agent.description ?? ''}
+          </p>
         </div>
       </div>
     </div>

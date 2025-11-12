@@ -318,7 +318,10 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
                 <div className="container mx-auto max-w-4xl">
                   <div className={cn('mb-8 text-center', 'mt-12')}>
                     <h1 className="mb-3 text-3xl font-bold tracking-tight text-text-primary md:text-5xl">
-                      {localize('com_agents_marketplace')}
+                      Welcome{' '}
+                      <span className="rounded bg-green-100 px-2 py-1 text-text-primary">
+                        back!
+                      </span>
                     </h1>
                     <p className="mx-auto mb-6 max-w-2xl text-lg text-text-secondary">
                       {localize('com_agents_marketplace_subtitle')}
@@ -379,7 +382,7 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
                             }
                             if (displayCategory === 'all') {
                               return {
-                                name: localize('com_agents_all'),
+                                name: localize('com_agents_section_title'),
                                 description: localize('com_agents_all_description'),
                               };
                             }
@@ -456,7 +459,7 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
                               }
                               if (nextCategory === 'all') {
                                 return {
-                                  name: localize('com_agents_all'),
+                                  name: localize('com_agents_section_title'),
                                   description: localize('com_agents_all_description'),
                                 };
                               }
