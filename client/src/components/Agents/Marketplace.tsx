@@ -328,8 +328,8 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
                       <span
                         className="rounded px-2 py-1"
                         style={{
-                          background: 'linear-gradient(to right, #9ae6b4 0%, #c6f6d5 50%, #f0fdf4 100%)',
-                          borderLeft: '4px solid #68d391',
+                          background: 'linear-gradient(to right, #73E746 0%, #d1fae5 60%, #f0fdf4 100%)',
+                          borderLeft: '4px solid #73E746',
                           color: '#1a202c',
                           paddingLeft: '0.75rem',
                         }}

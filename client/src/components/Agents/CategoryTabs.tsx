@@ -159,8 +159,8 @@ const CategoryTabs: React.FC<CategoryTabsProps> = ({
             )}
             style={
               activeTab === category.value
-                ? { backgroundColor: '#68d391', color: '#1f2937' }
-                : { backgroundColor: '#d1fae5', color: '#374151' }
+                ? { backgroundColor: '#73E746', color: '#1a202c' }
+                : { backgroundColor: '#e6f9e0', color: '#374151' }
             }
             role="tab"
             aria-selected={activeTab === category.value}
