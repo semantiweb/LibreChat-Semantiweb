@@ -390,30 +390,6 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
                     <MarketplaceAdminSettings />
                   </div>
 
-                  {/* Quick Filters - Haleon Categories */}
-                  <div className="mx-auto mb-6 flex max-w-2xl justify-center gap-3">
-                    {['Wellness', 'Digestive Health', 'Respiratory Health', 'Pain Relief'].map(
-                      (filter) => (
-                        <button
-                          key={filter}
-                          className="rounded-full px-4 py-2 text-sm font-medium transition-all hover:opacity-90"
-                          style={{ backgroundColor: '#73E746', color: '#1a202c' }}
-                          onClick={() => {
-                            const categoryMap: Record<string, string> = {
-                              Wellness: 'wellness_prevention',
-                              'Digestive Health': 'digestive_health',
-                              'Respiratory Health': 'respiratory_allergy',
-                              'Pain Relief': 'pain_management',
-                            };
-                            handleTabChange(categoryMap[filter] || 'all');
-                          }}
-                        >
-                          {filter}
-                        </button>
-                      ),
-                    )}
-                  </div>
-
                   {/* Category tabs */}
                   <CategoryTabs
                     categories={categoriesQuery.data || []}
