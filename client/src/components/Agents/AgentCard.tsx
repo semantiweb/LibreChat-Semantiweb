@@ -8,12 +8,13 @@ interface AgentCardProps {
   agent: t.Agent; // The agent data to display
   onClick: () => void; // Callback when card is clicked
   className?: string; // Additional CSS classes
+  showCategoryTag?: boolean; // Whether to show the category tag (default: true)
 }
 
 /**
  * Card component to display agent information
  */
-const AgentCard: React.FC<AgentCardProps> = ({ agent, onClick, className = '' }) => {
+const AgentCard: React.FC<AgentCardProps> = ({ agent, onClick, className = '', showCategoryTag = true }) => {
   const localize = useLocalize();
   const { categories } = useAgentCategories();
 
@@ -71,12 +72,12 @@ const AgentCard: React.FC<AgentCardProps> = ({ agent, onClick, className = '' })
         {/* Content column */}
         <div className="flex min-w-0 flex-1 flex-col space-y-2">
           {/* Agent name - Bold and uppercase */}
-          <Label className="line-clamp-1 text-base font-bold uppercase tracking-wide text-gray-900">
+          <Label className="line-clamp-2 break-words text-base font-bold uppercase tracking-wide text-gray-900">
             {agent.name}
           </Label>
 
           {/* Category tag - Green pill */}
-          {agent.category && (
+          {showCategoryTag && agent.category && (
             <div className="inline-flex w-fit items-center rounded-full bg-green-200 px-3 py-1 text-xs font-medium text-green-900">
               <Label className="font-medium">{categoryLabel}</Label>
             </div>
@@ -85,7 +86,7 @@ const AgentCard: React.FC<AgentCardProps> = ({ agent, onClick, className = '' })
           {/* Agent description */}
           <p
             id={`agent-${agent.id}-description`}
-            className="line-clamp-3 text-sm leading-relaxed text-gray-700"
+            className="text-sm leading-relaxed text-gray-700"
             {...(agent.description ? { 'aria-label': `Description: ${agent.description}` } : {})}
           >
             {agent.description ?? ''}

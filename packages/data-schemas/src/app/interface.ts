@@ -55,6 +55,9 @@ export async function loadDefaultInterface({
     fileCitations: interfaceConfig?.fileCitations,
     peoplePicker: interfaceConfig?.peoplePicker,
     marketplace: interfaceConfig?.marketplace,
+    showToolCallDetails: interfaceConfig?.showToolCallDetails,
+    allowEditMessage: interfaceConfig?.allowEditMessage,
+    allowForkConversation: interfaceConfig?.allowForkConversation,
   });
 
   return loadedInterface;

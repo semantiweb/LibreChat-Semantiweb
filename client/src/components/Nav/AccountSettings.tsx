@@ -51,13 +51,13 @@ function AccountSettings() {
           translate: '0px',
         }}
       >
-        <div className="text-token-text-secondary ml-3 mr-2 py-2 text-sm" role="note">
+        <div className="ml-3 mr-2 py-2 text-sm" style={{ color: '#1D303F' }} role="note">
           {user?.email ?? localize('com_nav_user')}
         </div>
         <DropdownMenuSeparator />
         {startupConfig?.balance?.enabled === true && balanceQuery.data != null && (
           <>
-            <div className="text-token-text-secondary ml-3 mr-2 py-2 text-sm" role="note">
+            <div className="ml-3 mr-2 py-2 text-sm" style={{ color: '#1D303F' }} role="note">
               {localize('com_nav_balance')}:{' '}
               {new Intl.NumberFormat().format(Math.round(balanceQuery.data.tokenCredits))}
             </div>
@@ -99,11 +99,17 @@ function AccountSettings() {
           aria-selected={true}
           onClick={() => logout()}
           value="logout"
-          className="select-item text-sm"
+          className="select-item text-sm logout-item"
+          style={{ color: '#1D303F' }}
         >
           <LogOut className="icon-md" />
           {localize('com_nav_log_out')}
         </Select.SelectItem>
+        <style>{`
+          .logout-item[data-active-item] {
+            color: rgb(236, 236, 236) !important;
+          }
+        `}</style>
       </Select.SelectPopover>
       {showFiles && <FilesView open={showFiles} onOpenChange={setShowFiles} />}
       {showSettings && <Settings open={showSettings} onOpenChange={setShowSettings} />}

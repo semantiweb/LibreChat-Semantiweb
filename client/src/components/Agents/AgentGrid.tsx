@@ -14,6 +14,7 @@ interface AgentGridProps {
   searchQuery: string; // Current search query
   onSelectAgent: (agent: t.Agent) => void; // Callback when agent is selected
   scrollElementRef?: React.RefObject<HTMLElement>; // Parent scroll container ref for infinite scroll
+  showCategoryTag?: boolean; // Whether to show category tags on cards (default: true)
 }
 
 /**
@@ -24,6 +25,7 @@ const AgentGrid: React.FC<AgentGridProps> = ({
   searchQuery,
   onSelectAgent,
   scrollElementRef,
+  showCategoryTag = true,
 }) => {
   const localize = useLocalize();
 
@@ -193,7 +195,7 @@ const AgentGrid: React.FC<AgentGridProps> = ({
             >
               {currentAgents.map((agent: t.Agent, index: number) => (
                 <div key={`${agent.id}-${index}`} role="gridcell">
-                  <AgentCard agent={agent} onClick={() => onSelectAgent(agent)} />
+                  <AgentCard agent={agent} onClick={() => onSelectAgent(agent)} showCategoryTag={showCategoryTag} />
                 </div>
               ))}
             </div>

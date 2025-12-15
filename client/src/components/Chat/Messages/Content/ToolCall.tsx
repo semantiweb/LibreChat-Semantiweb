@@ -4,6 +4,7 @@ import { TriangleAlert } from 'lucide-react';
 import { actionDelimiter, actionDomainSeparator, Constants } from 'librechat-data-provider';
 import type { TAttachment } from 'librechat-data-provider';
 import { useLocalize, useProgress } from '~/hooks';
+import { useGetStartupConfig } from '~/data-provider';
 import { AttachmentGroup } from './Parts';
 import ToolCallInfo from './ToolCallInfo';
 import ProgressText from './ProgressText';
@@ -28,6 +29,8 @@ export default function ToolCall({
   expires_at?: number;
 }) {
   const localize = useLocalize();
+  const { data: startupConfig } = useGetStartupConfig();
+  const showToolCallDetails = startupConfig?.interface?.showToolCallDetails ?? true;
   const [showInfo, setShowInfo] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
   const [contentHeight, setContentHeight] = useState<number | undefined>(0);
@@ -154,6 +157,11 @@ export default function ToolCall({
       resizeObserver.disconnect();
     };
   }, [showInfo, isAnimating]);
+
+  // Hide tool call details if configured
+  if (!showToolCallDetails) {
+    return attachments && attachments.length > 0 ? <AttachmentGroup attachments={attachments} /> : null;
+  }
 
   return (
     <>

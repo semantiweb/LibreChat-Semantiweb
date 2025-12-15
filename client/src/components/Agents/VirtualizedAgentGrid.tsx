@@ -16,6 +16,7 @@ interface VirtualizedAgentGridProps {
   searchQuery: string;
   onSelectAgent: (agent: t.Agent) => void;
   scrollElement?: HTMLElement | null;
+  showCategoryTag?: boolean;
 }
 
 // Constants for layout calculations
@@ -34,6 +35,7 @@ const VirtualizedAgentGrid: React.FC<VirtualizedAgentGridProps> = ({
   searchQuery,
   onSelectAgent,
   scrollElement,
+  showCategoryTag = true,
 }) => {
   const localize = useLocalize();
   const listRef = useRef<VirtualList>(null);
@@ -175,7 +177,7 @@ const VirtualizedAgentGrid: React.FC<VirtualizedAgentGridProps> = ({
               const globalIndex = index * cardsPerRow + cardIndex;
               return (
                 <div key={`${agent.id}-${globalIndex}`} role="gridcell">
-                  <AgentCard agent={agent} onClick={() => onSelectAgent(agent)} />
+                  <AgentCard agent={agent} onClick={() => onSelectAgent(agent)} showCategoryTag={showCategoryTag} />
                 </div>
               );
             })}

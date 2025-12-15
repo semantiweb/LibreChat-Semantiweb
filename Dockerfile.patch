@@ -1,0 +1,5 @@
+FROM librechat:v2.0.13-amd64
+
+# Patch CSS pour sidebar sombre
+RUN sed -i 's/--surface-primary-alt: var(--gray-50)/--surface-primary-alt: var(--gray-900)/g' /app/client/dist/assets/*.css && \
+    sed -i 's/--surface-primary-alt: var(--gray-850)/--surface-primary-alt: var(--gray-900)/g' /app/client/dist/assets/*.css

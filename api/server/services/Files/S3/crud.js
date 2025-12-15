@@ -12,6 +12,8 @@ const {
 } = require('@aws-sdk/client-s3');
 
 const bucketName = process.env.AWS_BUCKET_NAME;
+const bucketRegion = process.env.AWS_REGION || 'eu-west-3';
+const s3PublicImages = process.env.S3_PUBLIC_IMAGES === 'true';
 const defaultBasePath = 'images';
 
 let s3UrlExpirySeconds = 2 * 60; // 2 minutes
@@ -91,6 +93,12 @@ async function getS3URL({
   contentType = null,
 }) {
   const key = getS3Key(basePath, userId, fileName);
+
+  // If S3_PUBLIC_IMAGES is enabled and basePath is 'images', return direct public URL
+  if (s3PublicImages && basePath === 'images') {
+    return `https://${bucketName}.s3.${bucketRegion}.amazonaws.com/${key}`;
+  }
+
   const params = { Bucket: bucketName, Key: key };
 
   // Add response headers if specified

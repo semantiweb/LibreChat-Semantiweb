@@ -69,7 +69,7 @@ export default function NewChat({
         <div className="flex gap-0.5">
           {headerButtons}
 
-          <TooltipAnchor
+          {/* <TooltipAnchor
             description={localize('com_ui_new_chat')}
             render={
               <Button
@@ -83,7 +83,7 @@ export default function NewChat({
                 <NewChatIcon className="icon-lg text-text-primary" />
               </Button>
             }
-          />
+          /> */}
         </div>
       </div>
       {subHeaders != null ? subHeaders : null}

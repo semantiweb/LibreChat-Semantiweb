@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Spinner } from '@librechat/client';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { Constants, EModelEndpoint } from 'librechat-data-provider';
 import { useGetModelsQuery } from 'librechat-data-provider/react-query';
 import type { TPreset } from 'librechat-data-provider';
@@ -17,6 +17,8 @@ import store from '~/store';
 export default function ChatRoute() {
   const { data: startupConfig } = useGetStartupConfig();
   const { isAuthenticated, user } = useAuthRedirect();
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
   const setIsTemporary = useRecoilCallback(
     ({ set }) =>
@@ -45,6 +47,21 @@ export default function ChatRoute() {
   const assistantListMap = useAssistantListMap();
 
   const isTemporaryChat = conversation && conversation.expiredAt ? true : false;
+
+  // Haleon: Redirection obligatoire vers /agents si /c/new sans agent_id
+  // Ne redirige QUE si aucun agent n'est chargé dans la conversation actuelle
+  useEffect(() => {
+    if (
+      isAuthenticated &&
+      conversationId === Constants.NEW_CONVO &&
+      !searchParams.get('agent_id') &&
+      !searchParams.get('assistant_id') &&
+      !conversation?.agent_id &&
+      !conversation?.assistant_id
+    ) {
+      navigate('/agents', { replace: true });
+    }
+  }, [conversationId, searchParams, navigate, isAuthenticated, conversation?.agent_id, conversation?.assistant_id]);
 
   useEffect(() => {
     if (conversationId !== Constants.NEW_CONVO && !isTemporaryChat) {

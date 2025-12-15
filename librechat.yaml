@@ -28,6 +28,12 @@ interface:
   agents: true
   marketplace:
     use: true
+    searchBar: false
+    categoryTabs: false
+    sectionHeader: false
+    directChat: true
+    heroTitle: "Welcome!"
+    heroSubtitle: "Interact with Mexican consumers\nExplore insights, get inspired and test ideas"
   endpointsMenu: false
   modelSelect: false
   modelSpecs: false
@@ -39,6 +45,7 @@ interface:
   multiConvo: false
   fileSearch: false
   fileCitations: false
+  feedbackButtons: false  # Désactive les pouces haut/bas
   peoplePicker:
     users: false
     groups: false
@@ -49,8 +56,8 @@ endpoints:
     disableBuilder: false
     recursionLimit: 25
     maxRecursionLimit: 50
-    capabilities: ["actions", "execute_code", "file_search"]
-  
+    capabilities: ["actions", "execute_code", "context"]
+
   custom:
     - name: 'Ollama'
       apiKey: 'ollama'
@@ -72,12 +79,14 @@ transactions:
 balance:
   enabled: false
 
+fileStrategy: s3  # Use S3 for file storage (avatars, images)
+
 fileConfig:
   endpoints:
-    default:
-      disabled: true
-  serverFileSizeLimit: 0
-  avatarSizeLimit: 0
+    agents:
+      disabled: false
+      fileLimit: 0
+  avatarSizeLimit: 2  # 2MB pour avatars (valeur en MB)
 
 # registration:
 #   allowedDomains: ['semantiweb.com', 'haleon.com', 'gsk.com']

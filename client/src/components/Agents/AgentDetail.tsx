@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useMemo } from 'react';
 import { Link } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
 import { OGDialog, OGDialogContent, Button, useToastContext } from '@librechat/client';
@@ -9,9 +9,11 @@ import {
   PermissionBits,
   LocalStorageKeys,
   AgentListResponse,
+  getConfigDefaults,
 } from 'librechat-data-provider';
 import type t from 'librechat-data-provider';
-import { useLocalize, useDefaultConvo } from '~/hooks';
+import { useLocalize, useDefaultConvo, TranslationKeys, useAgentCategories } from '~/hooks';
+import { useGetStartupConfig } from '~/data-provider';
 import { useChatContext } from '~/Providers';
 import { renderAgentAvatar } from '~/utils';
 
@@ -39,6 +41,27 @@ const AgentDetail: React.FC<AgentDetailProps> = ({ agent, isOpen, onClose }) => 
   const dialogRef = useRef<HTMLDivElement>(null);
   const getDefaultConversation = useDefaultConvo();
   const { conversation, newConversation } = useChatContext();
+  const { categories } = useAgentCategories();
+  const { data: startupConfig } = useGetStartupConfig();
+  const defaultInterface = getConfigDefaults().interface;
+  const showCategoryTag = useMemo(
+    () => (startupConfig?.interface?.marketplace ?? defaultInterface.marketplace)?.categoryTabs !== false,
+    [startupConfig, defaultInterface],
+  );
+
+  const categoryLabel = useMemo(() => {
+    if (!agent.category) return '';
+
+    const category = categories.find((cat) => cat.value === agent.category);
+    if (category) {
+      if (category.label && category.label.startsWith('com_')) {
+        return localize(category.label as TranslationKeys);
+      }
+      return category.label;
+    }
+
+    return agent.category.charAt(0).toUpperCase() + agent.category.slice(1);
+  }, [agent.category, categories, localize]);
 
   /**
    * Navigate to chat with the selected agent
@@ -74,6 +97,10 @@ const AgentDetail: React.FC<AgentDetailProps> = ({ agent, isOpen, onClose }) => 
         conversation: { ...(conversation ?? {}), ...template },
         preset: template,
       });
+
+      // Debug: vérifier que agent_id est présent
+      console.log('[AgentDetail] currentConvo:', currentConvo);
+      console.log('[AgentDetail] agent_id:', currentConvo.agent_id);
 
       newConversation({
         template: currentConvo,
@@ -135,46 +162,65 @@ const AgentDetail: React.FC<AgentDetailProps> = ({ agent, isOpen, onClose }) => 
 
   return (
     <OGDialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <OGDialogContent ref={dialogRef} className="max-h-[90vh] w-11/12 max-w-lg overflow-y-auto">
-        {/* Copy link button - positioned next to close button */}
-        <Button
-          variant="ghost"
-          size="icon"
-          className="absolute right-11 top-4 h-4 w-4 rounded-sm p-0 opacity-70 ring-ring-primary ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
-          aria-label={localize('com_agents_copy_link')}
-          onClick={handleCopyLink}
-          title={localize('com_agents_copy_link')}
-        >
-          <Link />
-        </Button>
-
-        {/* Agent avatar - top center */}
-        <div className="mt-6 flex justify-center">{renderAgentAvatar(agent, { size: 'xl' })}</div>
-
-        {/* Agent name - center aligned below image */}
-        <div className="mt-3 text-center">
-          <h2 className="text-2xl font-bold text-text-primary">
-            {agent?.name || localize('com_agents_loading')}
-          </h2>
-        </div>
-
-        {/* Contact info - center aligned below name */}
-        {agent?.support_contact && formatContact() && (
-          <div className="mt-1 text-center text-sm text-text-secondary">
-            {localize('com_agents_contact')}: {formatContact()}
+      <OGDialogContent ref={dialogRef} className="h-[600px] w-11/12 max-w-4xl overflow-hidden p-0">
+        <div className="flex h-full flex-row">
+          {/* Left side - Avatar (50%) */}
+          <div className="relative h-full w-1/2 overflow-hidden">
+            {renderAgentAvatar(agent, { square: true, showBorder: false })}
           </div>
-        )}
 
-        {/* Agent description - below contact */}
-        <div className="mt-4 whitespace-pre-wrap px-6 text-center text-base text-text-primary">
-          {agent?.description}
-        </div>
+          {/* Right side - Content (50%) */}
+          <div className="relative flex w-1/2 flex-col justify-between p-8">
+            {/* Copy link button - positioned next to close button */}
+            <Button
+              variant="ghost"
+              size="icon"
+              className="absolute right-14 top-4 h-4 w-4 rounded-sm p-0 opacity-70 ring-ring-primary ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+              aria-label={localize('com_agents_copy_link')}
+              onClick={handleCopyLink}
+              title={localize('com_agents_copy_link')}
+            >
+              <Link />
+            </Button>
 
-        {/* Action button */}
-        <div className="mb-4 mt-6 flex justify-center">
-          <Button className="w-full max-w-xs" onClick={handleStartChat} disabled={!agent}>
-            {localize('com_agents_start_chat')}
-          </Button>
+            {/* Category badge - top right */}
+            {showCategoryTag && agent?.category && categoryLabel && (
+              <div className="absolute right-8 top-16">
+                <span className="rounded-full bg-green-100 px-4 py-1.5 text-sm font-medium text-green-700">
+                  {categoryLabel}
+                </span>
+              </div>
+            )}
+
+            {/* Content container */}
+            <div className="flex flex-col gap-6">
+              {/* Agent name */}
+              <h2 className="mt-24 text-4xl font-bold text-text-primary">
+                {agent?.name || localize('com_agents_loading')}
+              </h2>
+
+              {/* Contact info */}
+              {agent?.support_contact && formatContact() && (
+                <div className="text-sm text-text-secondary">
+                  {localize('com_agents_contact')}: {formatContact()}
+                </div>
+              )}
+
+              {/* Agent description */}
+              <div className="flex-1 whitespace-pre-wrap text-lg text-text-primary">
+                {agent?.description}
+              </div>
+            </div>
+
+            {/* Action button - bottom */}
+            <Button
+              className="mt-auto w-full bg-[#7ED321] text-white hover:bg-[#6BC31F]"
+              onClick={handleStartChat}
+              disabled={!agent}
+            >
+              {localize('com_agents_start_chat')}
+            </Button>
+          </div>
         </div>
       </OGDialogContent>
     </OGDialog>

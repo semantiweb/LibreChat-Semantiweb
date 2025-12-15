@@ -99,7 +99,7 @@ async function resizeImageBuffer(inputBuffer, resolution, endpoint) {
  * @returns {Promise<{ buffer: Buffer, width: number, height: number, bytes: number }>} An object containing the resized image buffer, its size, and dimensions.
  * @throws Will throw an error if the resolution or format parameters are invalid.
  */
-async function resizeAndConvert({ inputBuffer, desiredFormat, width = 150 }) {
+async function resizeAndConvert({ inputBuffer, desiredFormat, width = 800 }) {
   const resizedBuffer = await sharp(inputBuffer)
     .resize({ width })
     .toFormat(desiredFormat)

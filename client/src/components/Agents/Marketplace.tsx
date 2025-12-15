@@ -4,11 +4,21 @@ import { useOutletContext } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { useSearchParams, useParams, useNavigate } from 'react-router-dom';
 import { TooltipAnchor, Button, NewChatIcon, useMediaQuery } from '@librechat/client';
-import { PermissionTypes, Permissions, QueryKeys, Constants } from 'librechat-data-provider';
+import {
+  PermissionTypes,
+  Permissions,
+  QueryKeys,
+  Constants,
+  getConfigDefaults,
+  EModelEndpoint,
+  PermissionBits,
+  LocalStorageKeys,
+  AgentListResponse,
+} from 'librechat-data-provider';
 import type t from 'librechat-data-provider';
 import type { ContextType } from '~/common';
-import { useDocumentTitle, useHasAccess, useLocalize, TranslationKeys } from '~/hooks';
-import { useGetEndpointsQuery, useGetAgentCategoriesQuery } from '~/data-provider';
+import { useDocumentTitle, useHasAccess, useLocalize, TranslationKeys, useDefaultConvo } from '~/hooks';
+import { useGetEndpointsQuery, useGetAgentCategoriesQuery, useGetStartupConfig } from '~/data-provider';
 import MarketplaceAdminSettings from './MarketplaceAdminSettings';
 import { SidePanelProvider, useChatContext } from '~/Providers';
 import { SidePanelGroup } from '~/components/SidePanel';
@@ -38,6 +48,7 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
   const queryClient = useQueryClient();
   const [searchParams, setSearchParams] = useSearchParams();
   const { conversation, newConversation } = useChatContext();
+  const getDefaultConversation = useDefaultConvo();
 
   const isSmallScreen = useMediaQuery('(max-width: 768px)');
   const { navVisible, setNavVisible } = useOutletContext<ContextType>();
@@ -77,6 +88,14 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
   // Ensure endpoints config is loaded first (required for agent queries)
   useGetEndpointsQuery();
 
+  // Get marketplace config from startup config
+  const { data: startupConfig } = useGetStartupConfig();
+  const defaultInterface = getConfigDefaults().interface;
+  const marketplaceConfig = useMemo(
+    () => startupConfig?.interface?.marketplace ?? defaultInterface.marketplace,
+    [startupConfig],
+  );
+
   // Fetch categories using existing query pattern
   const categoriesQuery = useGetAgentCategoriesQuery({
     staleTime: 1000 * 60 * 15, // 15 minutes - categories rarely change
@@ -102,17 +121,62 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
   }, [category, categoriesQuery.data, displayCategory]);
 
   /**
+   * Start chat directly with an agent (skip detail popup)
+   * Logic copied from AgentDetail.handleStartChat
+   */
+  const startChatWithAgent = (agent: t.Agent) => {
+    const keys = [QueryKeys.agents, { requiredPermission: PermissionBits.EDIT }];
+    const listResp = queryClient.getQueryData<AgentListResponse>(keys);
+    if (listResp != null) {
+      if (!listResp.data.some((a) => a.id === agent.id)) {
+        const currentAgents = [agent, ...JSON.parse(JSON.stringify(listResp.data))];
+        queryClient.setQueryData<AgentListResponse>(keys, { ...listResp, data: currentAgents });
+      }
+    }
+
+    localStorage.setItem(`${LocalStorageKeys.AGENT_ID_PREFIX}0`, agent.id);
+
+    queryClient.setQueryData<t.TMessage[]>(
+      [QueryKeys.messages, conversation?.conversationId ?? Constants.NEW_CONVO],
+      [],
+    );
+    queryClient.invalidateQueries([QueryKeys.messages]);
+
+    const template = {
+      conversationId: Constants.NEW_CONVO as string,
+      endpoint: EModelEndpoint.agents,
+      agent_id: agent.id,
+      title: localize('com_agents_chat_with', { name: agent.name || localize('com_ui_agent') }),
+    };
+
+    const currentConvo = getDefaultConversation({
+      conversation: { ...(conversation ?? {}), ...template },
+      preset: template,
+    });
+
+    newConversation({
+      template: currentConvo,
+      preset: template,
+    });
+  };
+
+  /**
    * Handle agent card selection
    *
    * @param agent - The selected agent object
    */
   const handleAgentSelect = (agent: t.Agent) => {
-    // Update URL with selected agent
-    const newParams = new URLSearchParams(searchParams);
-    newParams.set('agent_id', agent.id);
-    setSearchParams(newParams);
-    setSelectedAgent(agent);
-    setIsDetailOpen(true);
+    if (marketplaceConfig?.directChat === true) {
+      // Direct chat - skip popup
+      startChatWithAgent(agent);
+    } else {
+      // Show popup (default behavior)
+      const newParams = new URLSearchParams(searchParams);
+      newParams.set('agent_id', agent.id);
+      setSearchParams(newParams);
+      setSelectedAgent(agent);
+      setIsDetailOpen(true);
+    }
   };
 
   /**
@@ -271,8 +335,8 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
   }
   return (
     <div
-      className={`relative flex w-full grow overflow-hidden ${className}`}
-      style={{ background: 'linear-gradient(to bottom, #F5F6FA, #E5F8E5)' }}
+      className={`hello-toto relative flex w-full grow overflow-hidden ${className}`}
+      
     >
       <SidePanelProvider>
         <SidePanelGroup
@@ -316,15 +380,13 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
                       <div className="h-10 w-10" />
                     )}
                   </div>
-                  {/* Logo Haleon + Drapeau Mexique */}
+                  {/* Logo Haleon */}
                   <div className="flex items-center gap-3">
-                    <div
-                      className="text-2xl font-bold tracking-tight"
-                      style={{ color: '#1f2937' }}
-                    >
-                      HAL<span style={{ color: '#73E746' }}>E</span>ON
-                    </div>
-                    <div className="text-3xl">🇲🇽</div>
+                    <img
+                      src="/assets/logo.svg"
+                      alt="Haleon"
+                      className="h-6"
+                    />
                   </div>
                 </div>
               )}
@@ -336,7 +398,6 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
                       className="mb-3 text-3xl font-bold tracking-tight md:text-5xl"
                       style={{ color: '#1f2937' }}
                     >
-                      Welcome{' '}
                       <span
                         className="rounded px-2 py-1"
                         style={{
@@ -346,11 +407,11 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
                           paddingLeft: '0.75rem',
                         }}
                       >
-                        back!
+                        {marketplaceConfig?.heroTitle || 'Welcome!'}
                       </span>
                     </h1>
-                    <p className="mx-auto mb-6 max-w-2xl text-lg" style={{ color: '#6b7280' }}>
-                      {localize('com_agents_marketplace_subtitle')}
+                    <p className="mx-auto mb-6 max-w-2xl text-lg whitespace-pre-line" style={{ color: '#6b7280' }}>
+                      {marketplaceConfig?.heroSubtitle || localize('com_agents_marketplace_subtitle')}
                     </p>
                   </div>
                 </div>
@@ -358,45 +419,49 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
               {/* Sticky wrapper for search bar and categories */}
               <div
                 className={cn(
-                  'sticky z-10 bg-presentation pb-4',
+                  'sticky z-10  pb-4',
                   isSmallScreen ? 'top-0' : 'top-14',
                 )}
               >
                 <div className="container mx-auto max-w-4xl px-4">
-                  {/* Search bar with submit button */}
-                  <div className="mx-auto flex max-w-2xl gap-2 pb-4">
-                    <SearchBar value={searchQuery} onSearch={handleSearch} />
-                    <button
-                      className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl transition-all hover:opacity-90"
-                      style={{ backgroundColor: '#73E746' }}
-                      aria-label="Submit search"
-                      onClick={() => handleSearch(searchQuery)}
-                    >
-                      <svg
-                        width="20"
-                        height="20"
-                        viewBox="0 0 20 20"
-                        fill="none"
-                        stroke="white"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
+                  {/* Search bar with submit button - conditionally rendered */}
+                  {marketplaceConfig?.searchBar !== false && (
+                    <div className="mx-auto flex max-w-2xl gap-2 pb-4">
+                      <SearchBar value={searchQuery} onSearch={handleSearch} />
+                      <button
+                        className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl transition-all hover:opacity-90"
+                        style={{ backgroundColor: '#73E746' }}
+                        aria-label="Submit search"
+                        onClick={() => handleSearch(searchQuery)}
                       >
-                        <polyline points="9 18 15 12 9 6" />
-                      </svg>
-                    </button>
-                    {/* TODO: Remove this once we have a better way to handle admin settings */}
-                    {/* Admin Settings */}
-                    <MarketplaceAdminSettings />
-                  </div>
+                        <svg
+                          width="20"
+                          height="20"
+                          viewBox="0 0 20 20"
+                          fill="none"
+                          stroke="white"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <polyline points="9 18 15 12 9 6" />
+                        </svg>
+                      </button>
+                      {/* TODO: Remove this once we have a better way to handle admin settings */}
+                      {/* Admin Settings */}
+                      <MarketplaceAdminSettings />
+                    </div>
+                  )}
 
-                  {/* Category tabs */}
-                  <CategoryTabs
-                    categories={categoriesQuery.data || []}
-                    activeTab={displayCategory}
-                    isLoading={categoriesQuery.isLoading}
-                    onChange={handleTabChange}
-                  />
+                  {/* Category tabs - conditionally rendered */}
+                  {marketplaceConfig?.categoryTabs !== false && (
+                    <CategoryTabs
+                      categories={categoriesQuery.data || []}
+                      activeTab={displayCategory}
+                      isLoading={categoriesQuery.isLoading}
+                      onChange={handleTabChange}
+                    />
+                  )}
                 </div>
               </div>
               {/* Scrollable content area */}
@@ -413,8 +478,8 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
                     )}
                     key={`pane-current-${displayCategory}`}
                   >
-                    {/* Category header - only show when not searching */}
-                    {!searchQuery && (
+                    {/* Category header - only show when not searching and sectionHeader enabled */}
+                    {!searchQuery && marketplaceConfig?.sectionHeader !== false && (
                       <div className="mb-6 mt-6">
                         {(() => {
                           // Get category data for display
@@ -480,6 +545,7 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
                       searchQuery={searchQuery}
                       onSelectAgent={handleAgentSelect}
                       scrollElementRef={scrollContainerRef}
+                      showCategoryTag={marketplaceConfig?.categoryTabs !== false}
                     />
                   </div>
 
@@ -494,8 +560,8 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
                       )}
                       key={`pane-next-${nextCategory}-${animationDirection}`}
                     >
-                      {/* Category header - only show when not searching */}
-                      {!searchQuery && (
+                      {/* Category header - only show when not searching and sectionHeader enabled */}
+                      {!searchQuery && marketplaceConfig?.sectionHeader !== false && (
                         <div className="mb-6 mt-6">
                           {(() => {
                             // Get category data for display
@@ -560,6 +626,7 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
                         searchQuery={searchQuery}
                         onSelectAgent={handleAgentSelect}
                         scrollElementRef={scrollContainerRef}
+                        showCategoryTag={marketplaceConfig?.categoryTabs !== false}
                       />
                     </div>
                   )}

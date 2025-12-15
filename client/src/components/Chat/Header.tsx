@@ -12,6 +12,7 @@ import BookmarkMenu from './Menus/BookmarkMenu';
 import { TemporaryChat } from './TemporaryChat';
 import AddMultiConvo from './AddMultiConvo';
 import { useHasAccess } from '~/hooks';
+import AgentMarketplaceButton from '~/components/Nav/AgentMarketplaceButton';
 
 const defaultInterface = getConfigDefaults().interface;
 
@@ -55,7 +56,8 @@ export default function Header() {
             }`}
           >
             <OpenSidebar setNavVisible={setNavVisible} className="max-md:hidden" />
-            <HeaderNewChat />
+            {/* Haleon: Remplacer "New Chat" par bouton Agents */}
+            <AgentMarketplaceButton isSmallScreen={isSmallScreen} toggleNav={() => setNavVisible(!navVisible)} />
           </div>
           <div
             className={`flex items-center gap-2 ${

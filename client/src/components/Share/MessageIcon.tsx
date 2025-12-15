@@ -87,7 +87,7 @@ export default function MessageIcon(
       model={message?.model ?? conversation?.model}
       assistantName={assistantName}
       agentName={agentName}
-      size={28.8}
+      size={40}
     />
   );
 }

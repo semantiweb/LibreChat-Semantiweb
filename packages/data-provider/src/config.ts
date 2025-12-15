@@ -556,10 +556,19 @@ export const interfaceSchema = z
     marketplace: z
       .object({
         use: z.boolean().optional(),
+        searchBar: z.boolean().optional(),
+        categoryTabs: z.boolean().optional(),
+        sectionHeader: z.boolean().optional(),
+        heroTitle: z.string().optional(),
+        heroSubtitle: z.string().optional(),
+        directChat: z.boolean().optional(),
       })
       .optional(),
     fileSearch: z.boolean().optional(),
     fileCitations: z.boolean().optional(),
+    showToolCallDetails: z.boolean().optional(),
+    allowEditMessage: z.boolean().optional(),
+    allowForkConversation: z.boolean().optional(),
   })
   .default({
     endpointsMenu: true,
@@ -582,9 +591,18 @@ export const interfaceSchema = z
     },
     marketplace: {
       use: false,
+      searchBar: true,
+      categoryTabs: true,
+      sectionHeader: true,
+      heroTitle: 'Welcome!',
+      heroSubtitle: '',
+      directChat: false,
     },
     fileSearch: true,
     fileCitations: true,
+    showToolCallDetails: true,
+    allowEditMessage: true,
+    allowForkConversation: true,
   });
 
 export type TInterfaceConfig = z.infer<typeof interfaceSchema>;

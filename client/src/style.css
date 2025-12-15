@@ -15,7 +15,7 @@
   --gray-500: #595959;
   --gray-600: #424242;
   --gray-700: #2f2f2f;
-  --gray-800: #212121;
+  --gray-800: #1D303F;
   --gray-850: #171717;
   --gray-900: #0d0d0d;
   --green-50: #ecfdf5;
@@ -64,7 +64,7 @@
 }
 html {
   --brand-purple: #ab68ff;
-  --presentation: var(--white);
+  --presentation: (to bottom, #FFFFFF 0%, #FFFFFF 75%, rgba(81, 229, 39, 0.20) 100%);
   --text-primary: var(--gray-800);
   --text-secondary: var(--gray-600);
   --text-secondary-alt: var(--gray-500);
@@ -79,7 +79,7 @@ html {
   --surface-hover: var(--gray-200);
   --surface-hover-alt: var(--gray-300);
   --surface-primary: var(--white);
-  --surface-primary-alt: var(--gray-50);
+  --surface-primary-alt: var(--gray-900);
   --surface-primary-contrast: var(--gray-100);
   --surface-secondary: var(--gray-50);
   --surface-secondary-alt: var(--gray-200);
@@ -139,7 +139,7 @@ html {
   --surface-hover: var(--gray-600);
   --surface-hover-alt: var(--gray-600);
   --surface-primary: var(--gray-900);
-  --surface-primary-alt: var(--gray-850);
+  --surface-primary-alt: var(--gray-900);
   --surface-primary-contrast: var(--gray-850);
   --surface-secondary: var(--gray-800);
   --surface-secondary-alt: var(--gray-800);
@@ -205,6 +205,15 @@ html {
   --border-medium: rgba(217, 217, 227, 0.15);
   --border-heavy: rgba(217, 217, 227, 0.2);
   --border-xheavy: rgba(217, 217, 227, 0.25);
+}
+
+/* Haleon: Force light text colors in dark sidebar for both light and dark modes */
+.nav {
+  --text-primary: var(--gray-100);
+  --text-secondary: var(--gray-300);
+  --text-tertiary: var(--gray-400);
+  --surface-hover: var(--gray-700);
+  --surface-active-alt: var(--gray-700);
 }
 
 .text-token-text-primary {
@@ -2819,3 +2828,10 @@ html {
 .sharepoint-picker-bg{
   background-color: #F5F5F5;
 }
+
+/* Haleon: Apply gradient background to main content areas */
+.bg-presentation {
+  background-color: #FFFFFF !important;
+  background-image: linear-gradient(to bottom, #FFFFFF 0%, #FFFFFF 80%, rgba(81, 229, 39, 0.2) 100%);
+}
+

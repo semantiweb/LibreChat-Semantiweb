@@ -32,9 +32,10 @@ export const renderAgentAvatar = (
     size?: 'sm' | 'md' | 'lg' | 'xl';
     className?: string;
     showBorder?: boolean;
+    square?: boolean;
   } = {},
 ): React.ReactElement => {
-  const { size = 'md', className = '', showBorder = true } = options;
+  const { size = 'md', className = '', showBorder = true, square = false } = options;
 
   const avatarUrl = getAgentAvatarUrl(agent);
 
@@ -63,6 +64,16 @@ export const renderAgentAvatar = (
   const borderClasses = showBorder ? 'border-1 border-border-medium' : '';
 
   if (avatarUrl) {
+    if (square) {
+      return (
+        <img
+          src={avatarUrl}
+          alt={`${agent?.name || 'Agent'} avatar`}
+          className={`h-full w-full object-cover ${className}`}
+          loading="lazy"
+        />
+      );
+    }
     return (
       <div className={`flex items-center justify-center ${sizeClasses[size]} ${className}`}>
         <img
@@ -76,6 +87,14 @@ export const renderAgentAvatar = (
   }
 
   // Fallback placeholder with Bot icon
+  if (square) {
+    return (
+      <div className={`flex h-full w-full items-center justify-center bg-surface-secondary ${className}`}>
+        <Bot className="h-32 w-32 text-text-primary" strokeWidth={1.5} />
+      </div>
+    );
+  }
+
   return (
     <div className={`relative flex items-center justify-center ${sizeClasses[size]} ${className}`}>
       {/* Subtle minimalistic placeholder */}

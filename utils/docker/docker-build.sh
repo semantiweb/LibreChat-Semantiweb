@@ -18,4 +18,5 @@ LOCAL_DOCKER_IMG=librechat:${TAG}
 
 set -e
 
-docker build -t ${LOCAL_DOCKER_IMG} .
+# Use Dockerfile.v2 (with init.sh for SSM) and force linux/amd64 platform for App Runner compatibility
+docker buildx build --platform linux/amd64 -f Dockerfile.v2 -t ${LOCAL_DOCKER_IMG} --load .

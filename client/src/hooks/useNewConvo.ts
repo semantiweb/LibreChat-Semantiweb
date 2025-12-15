@@ -25,6 +25,7 @@ import {
   getModelSpecPreset,
   getDefaultModelSpec,
   updateLastSelectedModel,
+  createChatSearchParams,
 } from '~/utils';
 import { useDeleteFilesMutation, useGetEndpointsQuery, useGetStartupConfig } from '~/data-provider';
 import useAssistantListMap from './Assistants/useAssistantListMap';
@@ -186,8 +187,12 @@ const useNewConvo = (index = 0) => {
           return;
         }
 
-        const searchParamsString = searchParams?.toString();
-        const getParams = () => (searchParamsString ? `?${searchParamsString}` : '');
+        // Generate search params from conversation template (includes agent_id, assistant_id, etc.)
+        const chatSearchParams = createChatSearchParams(conversation);
+        const getParams = () => {
+          const paramsString = chatSearchParams.toString();
+          return paramsString ? `?${paramsString}` : '';
+        };
 
         if (conversation.conversationId === Constants.NEW_CONVO && !modelsData) {
           const appTitle = localStorage.getItem(LocalStorageKeys.APP_TITLE) ?? '';
@@ -239,7 +244,12 @@ const useNewConvo = (index = 0) => {
         isParamEndpoint(_preset?.endpoint ?? '', _preset?.endpointType ?? '');
       const template =
         paramEndpoint === true && templateConvoId && templateConvoId === Constants.NEW_CONVO
-          ? { endpoint: _template.endpoint }
+          ? {
+              endpoint: _template.endpoint,
+              // Preserve agent_id and assistant_id even with paramEndpoint
+              ...(_template.agent_id && { agent_id: _template.agent_id }),
+              ...(_template.assistant_id && { assistant_id: _template.assistant_id }),
+            }
           : _template;
 
       const conversation = {

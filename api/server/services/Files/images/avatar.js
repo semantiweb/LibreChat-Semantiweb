@@ -56,7 +56,7 @@ async function resizeAvatar({ userId, input, desiredFormat = EImageOutputType.PN
           width: minSize,
           height: minSize,
         })
-        .resize(250, 250)
+        .resize(800, 800)
         .gif()
         .toBuffer();
 
