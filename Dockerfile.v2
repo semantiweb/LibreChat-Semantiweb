@@ -1,8 +1,14 @@
-# v2.0.1 - Custom build with SSM config loading
+# v2.1.0 - Multi-client support with build-time asset injection
 # Combines original LibreChat Dockerfile + init.sh for SSM parameter download
+
+# Build argument for client selection
+ARG CLIENT_SLUG=haleon-access-market
 
 # Base node image
 FROM node:20-alpine AS node
+
+# Re-declare ARG after FROM (required by Docker)
+ARG CLIENT_SLUG
 
 # Install jemalloc
 RUN apk add --no-cache jemalloc
@@ -38,6 +44,17 @@ RUN \
     npm ci --no-audit
 
 COPY --chown=node:node . .
+
+# === CLIENT-SPECIFIC ASSET INJECTION ===
+# Copy client assets (logo, favicons) - overwrites defaults
+COPY --chown=node:node clients/${CLIENT_SLUG}/assets/* client/public/assets/
+
+# Copy client config and generate index.html with correct metadata
+COPY --chown=node:node clients/${CLIENT_SLUG}/config.json /tmp/client-config.json
+RUN node scripts/generate-index-html.js /tmp/client-config.json
+
+# Log which client is being built
+RUN echo "Building for client: ${CLIENT_SLUG}"
 
 RUN \
     # React client build
