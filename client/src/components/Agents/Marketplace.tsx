@@ -400,12 +400,16 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
                     >
                       <span
                         className="rounded px-2 py-1"
-                        style={{
-                          background: 'linear-gradient(to right, #73E746 0%, #d1fae5 60%, #f0fdf4 100%)',
-                          borderLeft: '4px solid #73E746',
-                          color: '#1a202c',
-                          paddingLeft: '0.75rem',
-                        }}
+                        style={
+                          marketplaceConfig?.heroGradient !== false
+                            ? {
+                                background: 'linear-gradient(to right, var(--accent-primary) 0%, var(--accent-primary-light) 60%, var(--accent-primary-lighter) 100%)',
+                                borderLeft: '4px solid var(--accent-primary)',
+                                color: '#1a202c',
+                                paddingLeft: '0.75rem',
+                              }
+                            : { color: '#1a202c' }
+                        }
                       >
                         {marketplaceConfig?.heroTitle || 'Welcome!'}
                       </span>
@@ -430,7 +434,7 @@ const AgentMarketplace: React.FC<AgentMarketplaceProps> = ({ className = '' }) =
                       <SearchBar value={searchQuery} onSearch={handleSearch} />
                       <button
                         className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl transition-all hover:opacity-90"
-                        style={{ backgroundColor: '#73E746' }}
+                        style={{ backgroundColor: 'var(--accent-primary)' }}
                         aria-label="Submit search"
                         onClick={() => handleSearch(searchQuery)}
                       >

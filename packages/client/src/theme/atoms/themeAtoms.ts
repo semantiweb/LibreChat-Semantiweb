@@ -1,13 +1,13 @@
+import { atom } from 'jotai';
 import { atomWithStorage } from 'jotai/utils';
 import { IThemeRGB } from '../types';
 
 /**
- * Atom for storing the theme mode (light/dark/system) in localStorage
- * Key: 'color-theme'
+ * Atom for theme mode - LOCKED to 'light'
+ * No localStorage persistence - always light on every launch
+ * This prevents theme issues when users have dark mode preferences in their browser
  */
-export const themeModeAtom = atomWithStorage<string>('color-theme', 'system', undefined, {
-  getOnInit: true,
-});
+export const themeModeAtom = atom<string>('light');
 
 /**
  * Atom for storing custom theme colors in localStorage

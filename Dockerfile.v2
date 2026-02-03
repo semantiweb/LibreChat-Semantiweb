@@ -2,7 +2,7 @@
 # Combines original LibreChat Dockerfile + init.sh for SSM parameter download
 
 # Build argument for client selection
-ARG CLIENT_SLUG=haleon-access-market
+ARG CLIENT_SLUG
 
 # Base node image
 FROM node:20-alpine AS node
@@ -49,11 +49,12 @@ COPY --chown=node:node . .
 # Copy client assets (logo, favicons) - overwrites defaults
 COPY --chown=node:node clients/${CLIENT_SLUG}/assets/* client/public/assets/
 
-# Copy client config and generate index.html with correct metadata
-COPY --chown=node:node clients/${CLIENT_SLUG}/config.json /tmp/client-config.json
-RUN node scripts/generate-index-html.js /tmp/client-config.json
+# Copy client config files (config.json + optional translations.json)
+COPY --chown=node:node clients/${CLIENT_SLUG}/*.json /tmp/client/
+RUN node scripts/generate-index-html.js /tmp/client/config.json
 
-# Log which client is being built
+# Fail fast if CLIENT_SLUG is not provided
+RUN test -n "${CLIENT_SLUG}" || (echo "ERROR: CLIENT_SLUG is required. Use --build-arg CLIENT_SLUG=<client>" && exit 1)
 RUN echo "Building for client: ${CLIENT_SLUG}"
 
 RUN \

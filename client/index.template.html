@@ -26,6 +26,10 @@
         height: 100%;
       }
     </style>
+    <!-- Client-specific accent colors injected at build time -->
+    {{CLIENT_COLORS}}
+    <!-- Client-specific translation overrides -->
+    {{CLIENT_TRANSLATIONS}}
     <script>
       const theme = localStorage.getItem('color-theme');
       const loadingContainerStyle = document.createElement('style');

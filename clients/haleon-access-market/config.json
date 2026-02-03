@@ -2,5 +2,15 @@
   "slug": "haleon-access-market",
   "title": "Haleon Access Market",
   "description": "Interact with consumer voices to explore market insights",
-  "og_image": "/assets/apple-touch-icon-180x180.png"
+  "og_image": "/assets/apple-touch-icon-180x180.png",
+  "colors": {
+    "accent_primary": "#73E746",
+    "accent_primary_light": "#e6f9e0",
+    "accent_primary_lighter": "#f0fdf4",
+    "accent_submit": "#047857",
+    "accent_submit_hover": "#065f46",
+    "accent_text": "#1a202c",
+    "accent_text_light": "#374151",
+    "accent_primary_alpha": "rgba(115, 231, 70, 0.2)"
+  }
 }

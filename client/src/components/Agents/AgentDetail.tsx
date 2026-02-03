@@ -186,7 +186,10 @@ const AgentDetail: React.FC<AgentDetailProps> = ({ agent, isOpen, onClose }) => 
             {/* Category badge - top right */}
             {showCategoryTag && agent?.category && categoryLabel && (
               <div className="absolute right-8 top-16">
-                <span className="rounded-full bg-green-100 px-4 py-1.5 text-sm font-medium text-green-700">
+                <span
+                  className="rounded-full px-4 py-1.5 text-sm font-medium"
+                  style={{ backgroundColor: 'var(--accent-primary)', color: 'var(--accent-text)' }}
+                >
                   {categoryLabel}
                 </span>
               </div>

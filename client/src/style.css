@@ -2829,9 +2829,9 @@ html {
   background-color: #F5F5F5;
 }
 
-/* Haleon: Apply gradient background to main content areas */
+/* Client: Apply gradient background to main content areas */
 .bg-presentation {
   background-color: #FFFFFF !important;
-  background-image: linear-gradient(to bottom, #FFFFFF 0%, #FFFFFF 80%, rgba(81, 229, 39, 0.2) 100%);
+  background-image: linear-gradient(to bottom, #FFFFFF 0%, #FFFFFF 80%, var(--accent-primary-alpha) 100%);
 }
 

@@ -102,4 +102,12 @@ i18n
     interpolation: { escapeValue: false },
   });
 
+// Apply client-specific translation overrides injected at build time
+if (typeof window !== 'undefined' && (window as any).__CLIENT_TRANSLATIONS__) {
+  const overrides = (window as any).__CLIENT_TRANSLATIONS__;
+  Object.entries(overrides).forEach(([lang, translations]) => {
+    i18n.addResourceBundle(lang, 'translation', translations as object, true, true);
+  });
+}
+
 export default i18n;

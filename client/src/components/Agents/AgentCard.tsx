@@ -41,13 +41,13 @@ const AgentCard: React.FC<AgentCardProps> = ({ agent, onClick, className = '', s
         className,
       )}
       style={{
-        backgroundColor: '#f9fef9',
+        backgroundColor: 'var(--accent-primary-lighter)',
       }}
       onMouseEnter={(e) => {
-        e.currentTarget.style.backgroundColor = '#f0fdf4';
+        e.currentTarget.style.backgroundColor = 'var(--accent-primary-light)';
       }}
       onMouseLeave={(e) => {
-        e.currentTarget.style.backgroundColor = '#f9fef9';
+        e.currentTarget.style.backgroundColor = 'var(--accent-primary-lighter)';
       }}
       onClick={onClick}
       aria-label={localize('com_agents_agent_card_label', {
@@ -78,7 +78,10 @@ const AgentCard: React.FC<AgentCardProps> = ({ agent, onClick, className = '', s
 
           {/* Category tag - Green pill */}
           {showCategoryTag && agent.category && (
-            <div className="inline-flex w-fit items-center rounded-full bg-green-200 px-3 py-1 text-xs font-medium text-green-900">
+            <div
+              className="inline-flex w-fit items-center rounded-full px-3 py-1 text-xs font-medium"
+              style={{ backgroundColor: 'var(--accent-primary)', color: 'var(--accent-text)' }}
+            >
               <Label className="font-medium">{categoryLabel}</Label>
             </div>
           )}

@@ -195,7 +195,8 @@ const MarketplaceAdminSettings = () => {
                 type="button"
                 onClick={handleSubmit(onSubmit)}
                 disabled={isSubmitting || isLoading}
-                className="btn rounded bg-green-500 font-bold text-white transition-all hover:bg-green-600"
+                className="btn rounded font-bold transition-all"
+                style={{ backgroundColor: 'var(--accent-submit)', color: '#ffffff' }}
               >
                 {localize('com_ui_save')}
               </button>
